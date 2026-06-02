@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Thùy Dương — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════ */
+:root {
+  --bg:           #09080d;
+  --surface:      #111018;
+  --surface2:     #1a1726;
+  --surface3:     #231f32;
+  --gold:         #d4a853;
+  --gold-light:   #f0c878;
+  --gold-dim:     #7a5e2a;
+  --gold-pale:    rgba(212,168,83,0.12);
+  --purple:       #9d7de8;
+  --purple-light: #c4adf5;
+  --purple-pale:  rgba(157,125,232,0.12);
+  --teal:         #4ecdc4;
+  --teal-pale:    rgba(78,205,196,0.1);
+  --text:         #f2ede8;
+  --text-muted:   #a89d92;
+  --text-dim:     #5c5248;
+  --border:       rgba(212,168,83,0.14);
+  --border-strong:rgba(212,168,83,0.32);
+  --border-purple:rgba(157,125,232,0.25);
+  --glow-gold:    0 0 30px rgba(212,168,83,0.15);
+  --glow-purple:  0 0 30px rgba(157,125,232,0.15);
+}
+[data-theme="light"] {
+  --bg:           #f8f3eb;
+  --surface:      #fffef9;
+  --surface2:     #f2ead8;
+  --surface3:     #e8dfc8;
+  --gold:         #9a6a18;
+  --gold-light:   #c48a28;
+  --gold-dim:     #d4b882;
+  --gold-pale:    rgba(154,106,24,0.08);
+  --purple:       #6b45c2;
+  --purple-light: #9370db;
+  --purple-pale:  rgba(107,69,194,0.08);
+  --teal:         #1a9e96;
+  --teal-pale:    rgba(26,158,150,0.08);
+  --text:         #18140c;
+  --text-muted:   #5e4f3a;
+  --text-dim:     #b0997a;
+  --border:       rgba(154,106,24,0.18);
+  --border-strong:rgba(154,106,24,0.4);
+  --border-purple:rgba(107,69,194,0.22);
+  --glow-gold:    none;
+  --glow-purple:  none;
+}
+
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  transition: background 0.5s, color 0.5s;
+  position: relative; z-index: 1;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
+
+/* ════════════════════════════════════════
+   CANVAS
+════════════════════════════════════════ */
+#bg-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ════════════════════════════════════════
+   SCROLL ANIMATIONS
+════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1),
+              transform 0.75s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left  { opacity:0; transform: translateX(-40px); transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+.reveal-left.visible  { opacity:1; transform: translateX(0); }
+.reveal-right { opacity:0; transform: translateX(40px);  transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+.reveal-right.visible { opacity:1; transform: translateX(0); }
+.reveal-scale { opacity:0; transform: scale(0.88); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+.reveal-scale.visible { opacity:1; transform: scale(1); }
+
+.delay-1 { transition-delay: 0.1s !important; }
+.delay-2 { transition-delay: 0.2s !important; }
+.delay-3 { transition-delay: 0.32s !important; }
+.delay-4 { transition-delay: 0.44s !important; }
+.delay-5 { transition-delay: 0.56s !important; }
+
+/* ════════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 3rem;
+  background: rgba(9,8,13,0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 0.5px solid var(--border);
+  transition: background 0.4s;
+}
+[data-theme="light"] nav { background: rgba(248,243,235,0.88); }
+.nav-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.05rem;
+  color: var(--gold); letter-spacing: 0.18em; text-decoration: none;
+  font-style: italic;
+}
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-muted);
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px;
+  background: var(--gold); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-controls { display: flex; gap: 0.75rem; }
+.theme-btn, .lang-btn {
+  background: none; border: 0.5px solid var(--border-strong);
+  color: var(--text-muted); cursor: pointer; border-radius: 20px;
+  padding: 0.28rem 0.85rem; font-size: 0.72rem;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500;
+  transition: all 0.25s; letter-spacing: 0.06em;
+}
+.theme-btn:hover, .lang-btn:hover {
+  color: var(--gold); border-color: var(--gold);
+  background: var(--gold-pale);
+}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center;
+  padding: 9rem 3rem 5rem;
+  max-width: 960px; margin: 0 auto;
+  position: relative;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.75rem;
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+  margin-bottom: 1.75rem;
+  opacity: 0; animation: slideDown 0.8s 0.3s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.hero-eyebrow span {
+  display: inline-block; width: 2.5rem; height: 0.5px; background: var(--gold);
+}
+.hero h1 {
+  font-size: clamp(3.8rem, 9vw, 6.5rem);
+  line-height: 1.02; font-weight: 700;
+  margin-bottom: 1.25rem;
+  opacity: 0; animation: slideDown 0.9s 0.45s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.hero h1 .name-first { color: var(--text); }
+.hero h1 .name-middle { color: var(--text-muted); font-weight: 400; }
+.hero h1 .name-last {
+  color: var(--gold); font-style: italic;
+  text-shadow: 0 0 40px rgba(212,168,83,0.3);
+}
+.hero-sub {
+  font-size: 1.05rem; color: var(--text-muted);
+  max-width: 480px; margin-bottom: 2.5rem; font-weight: 300;
+  line-height: 1.85;
+  opacity: 0; animation: slideDown 0.9s 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.tags {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  opacity: 0; animation: slideDown 0.9s 0.75s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.tag {
+  border: 0.5px solid var(--border-strong); border-radius: 3px;
+  padding: 0.35rem 1rem; font-size: 0.72rem; color: var(--text-muted);
+  letter-spacing: 0.08em; font-weight: 500;
+  background: var(--gold-pale);
+  transition: all 0.25s;
+}
+.tag:hover { color: var(--gold); border-color: var(--gold); }
+.scroll-hint {
+  margin-top: 4rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--text-dim); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  animation: bobbing 2.2s ease-in-out infinite;
+  opacity: 0; animation: fadeIn 1s 1.2s forwards, bobbing 2.2s 1.2s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content:''; width:0.5px; height:2.5rem;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+}
+@keyframes slideDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn    { from{opacity:0} to{opacity:1} }
+@keyframes bobbing   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+
+/* ════════════════════════════════════════
+   SECTIONS
+════════════════════════════════════════ */
+.section-wrap { padding: 6rem 3rem; max-width: 960px; margin: 0 auto; }
+.section-header { margin-bottom: 3rem; }
+.section-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.25em; color: var(--gold-dim);
+  text-transform: uppercase; margin-bottom: 0.6rem; display: block;
+}
+.section-wrap h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  color: var(--text); line-height: 1.1;
+}
+.section-wrap h2 em { color: var(--gold); font-style: italic; }
+.divider {
+  width:100%; height:0.5px;
+  background: linear-gradient(to right, transparent, var(--border-strong) 40%, var(--border-strong) 60%, transparent);
+}
+
+/* ════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════ */
+.about-grid { display: grid; grid-template-columns: auto 1fr; gap: 3.5rem; align-items: start; }
+.about-avatar {
+  position: relative; width: 110px;
+}
+.about-initials {
+  width: 110px; height: 110px;
+  border: 1px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold);
+  letter-spacing: 0.08em; background: var(--gold-pale);
+  position: relative; z-index: 1;
+}
+.about-avatar::before {
+  content:''; position:absolute; top:8px; left:8px;
+  width:110px; height:110px;
+  border: 0.5px solid var(--border); z-index:0;
+}
+.about-text p {
+  color: var(--text-muted); margin-bottom: 1rem;
+  font-size: 0.95rem; font-weight: 300;
+}
+.about-text p strong { color: var(--text); font-weight: 600; }
+
+/* ════════════════════════════════════════
+   EDUCATION
+════════════════════════════════════════ */
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+.stat-card {
+  border: 0.5px solid var(--border);
+  padding: 2rem 1.5rem;
+  background: var(--surface);
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+.stat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--gold), var(--purple));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.stat-card:hover::before { transform: scaleX(1); }
+.stat-card:hover { border-color: var(--border-strong); box-shadow: var(--glow-gold); }
+.stat-card .num {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 3rem; color: var(--gold); line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-card .label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.05em; }
+.edu-footer {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  padding: 1.25rem 1.75rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.edu-footer .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+}
+.edu-footer p { color: var(--text-muted); font-size: 0.9rem; font-weight: 300; }
+.edu-footer p strong { color: var(--text); font-weight: 600; }
+
+/* ════════════════════════════════════════
+   RESEARCH
+════════════════════════════════════════ */
+.award-card {
+  border: 0.5px solid var(--border-strong);
+  padding: 2.5rem 3rem;
+  background: var(--surface);
+  position: relative; overflow: hidden;
+}
+.award-card::after {
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:180px; height:180px; border-radius:50%;
+  background: radial-gradient(circle, var(--gold-pale) 0%, transparent 70%);
+  pointer-events: none;
+}
+.award-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--gold); color: var(--bg);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.3rem 0.9rem; margin-bottom: 1rem; font-weight: 700;
+}
+.award-context { color: var(--text-dim); font-size: 0.8rem; margin-bottom: 1.25rem; letter-spacing: 0.08em; }
+.award-title {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.2rem; color: var(--text); line-height: 1.6;
+  border-left: 2px solid var(--gold); padding-left: 1.25rem;
+}
+
+/* ════════════════════════════════════════
+   EXPERIENCE
+════════════════════════════════════════ */
+.exp-list { display:flex; flex-direction:column; }
+.exp-item {
+  display: grid; grid-template-columns: 90px 1fr;
+  gap: 2.5rem; padding: 2.25rem 0;
+  border-bottom: 0.5px solid var(--border);
+  transition: background 0.3s;
+  position: relative;
+}
+.exp-item::before {
+  content:''; position:absolute; left:-1.5rem; top:50%; transform:translateY(-50%);
+  width:0; height:0.5px; background: var(--gold);
+  transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.exp-item:hover::before { width: 1rem; }
+.exp-duration {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 1.6rem; color: var(--gold); line-height: 1;
+  padding-top: 0.3rem;
+}
+.exp-duration small {
+  display:block; font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:0.65rem; color:var(--text-dim); font-weight:400; margin-top:0.2rem; letter-spacing:0.1em;
+}
+.exp-role {
+  font-size: 0.98rem; font-weight: 600; color: var(--text);
+  margin-bottom: 0.5rem; letter-spacing: 0.02em;
+}
+.exp-desc { font-size: 0.88rem; color: var(--text-muted); font-weight: 300; line-height: 1.8; }
+
+/* ════════════════════════════════════════
+   VOLUNTEER
+════════════════════════════════════════ */
+.volunteer-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border-purple);
+  padding: 2.5rem;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 2.5rem; align-items: center;
+  position: relative; overflow: hidden;
+}
+.volunteer-card::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 80% 50%, var(--purple-pale), transparent 70%);
+  pointer-events:none;
+}
+.volunteer-card h3 {
+  font-size: 1.4rem; margin-bottom: 0.25rem;
+}
+.volunteer-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; color: var(--purple-light); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 0.85rem;
+}
+.volunteer-card p { color: var(--text-muted); font-size: 0.9rem; font-weight: 300; }
+.volunteer-badge {
+  text-align: center; writing-mode: vertical-rl;
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 0.9rem; color: var(--purple); letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+/* ════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════ */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
+.contact-item {
+  border: 0.5px solid var(--border);
+  padding: 1.6rem 2rem;
+  background: var(--surface);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
+}
+.contact-item::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, var(--gold), var(--purple));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.contact-item:hover { border-color: var(--border-strong); box-shadow: var(--glow-gold); }
+.contact-item:hover::before { transform: scaleX(1); }
+.ci-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.2em; color: var(--text-dim);
+  text-transform: uppercase; margin-bottom: 0.4rem; display: block;
+}
+.contact-item a {
+  color: var(--gold-light); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.contact-item a:hover { color: var(--gold); }
+.cv-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border: 0.5px solid var(--gold);
+  padding: 0.9rem 2.5rem;
+  color: var(--gold); text-decoration: none;
+  font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.cv-btn::before {
+  content:''; position:absolute; inset:0;
+  background: var(--gold); transform: translateX(-101%);
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+.cv-btn:hover { color: var(--bg); }
+.cv-btn:hover::before { transform: translateX(0); }
+.cv-btn span { position: relative; z-index: 1; }
+
+footer {
+  text-align:center; padding: 2.5rem 3rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.15em;
+  border-top: 0.5px solid var(--border);
+}
+
+/* ════════════════════════════════════════
+   LUCKY BOX
+════════════════════════════════════════ */
+#lucky-overlay {
+  position:fixed; inset:0; z-index:9999;
+  background: rgba(6,4,10,0.94);
+  display:flex; align-items:center; justify-content:center;
+  backdrop-filter: blur(8px);
+  opacity:0; animation: fadeIn 0.6s 0.2s forwards;
+}
+.lucky-box {
+  position:relative; border:0.5px solid var(--border-strong);
+  background: var(--surface); padding: 3.5rem;
+  max-width:440px; width:90%; text-align:center;
+  transform:scale(0.8) translateY(20px);
+  animation: popIn 0.55s 0.4s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+}
+.lucky-box::before {
+  content:''; position:absolute; inset:-1px;
+  background: linear-gradient(135deg, var(--gold) 0%, transparent 40%, transparent 60%, var(--purple) 100%);
+  z-index:-1; opacity:0.5;
+}
+@keyframes popIn { to{transform:scale(1) translateY(0);} }
+.lucky-sparkles { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.sparkle {
+  position:absolute; width:3px; height:3px;
+  background:var(--gold); border-radius:50%;
+  animation: sparkleAnim var(--dur) var(--delay) ease-out both;
+}
+@keyframes sparkleAnim {
+  0%  {transform:translate(var(--tx0),var(--ty0)) scale(0); opacity:1;}
+  100%{transform:translate(var(--tx1),var(--ty1)) scale(0); opacity:0;}
+}
+.lucky-gem { font-size:3.5rem; margin-bottom:1.25rem; display:block; animation:gemIn 0.6s 0.85s ease-out both; }
+@keyframes gemIn { from{transform:rotateY(180deg) scale(0.5);opacity:0} to{transform:rotateY(0) scale(1);opacity:1} }
+.lucky-eyebrow {
+  font-family:'Space Mono',monospace; font-size:0.6rem;
+  letter-spacing:0.3em; color:var(--gold); text-transform:uppercase; margin-bottom:1.5rem;
+}
+.lucky-msg {
+  font-family:'Playfair Display',serif; font-size:1.5rem;
+  color:var(--text); line-height:1.55; font-style:italic; margin-bottom:0.75rem;
+}
+.lucky-sub { font-size:0.82rem; color:var(--text-muted); font-weight:300; margin-bottom:2.25rem; line-height:1.7; }
+.lucky-close {
+  background:none; border:0.5px solid var(--gold);
+  color:var(--gold); cursor:pointer; padding:0.7rem 2.25rem;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:0.75rem;
+  letter-spacing:0.15em; text-transform:uppercase; font-weight:600;
+  transition: all 0.25s; position:relative; overflow:hidden;
+}
+.lucky-close::before {
+  content:''; position:absolute; inset:0; background:var(--gold);
+  transform:translateX(-101%); transition:transform 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+.lucky-close:hover { color:var(--bg); }
+.lucky-close:hover::before { transform:translateX(0); }
+.lucky-close span { position:relative; z-index:1; }
+
+/* ════════════════════════════════════════
+   TAROT
+════════════════════════════════════════ */
+.tarot-intro {
+  font-size:0.92rem; color:var(--text-muted); max-width:540px;
+  margin-bottom:3rem; font-weight:300; line-height:1.85;
+}
+.tarot-arena {
+  background: var(--surface);
+  border: 0.5px solid var(--border-purple);
+  padding: 3.5rem 2.5rem;
+  text-align:center; min-height:400px;
+  position:relative; overflow:hidden;
+}
+.tarot-arena::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 60% at 50% 110%, var(--purple-pale), transparent 65%);
+  pointer-events:none;
+}
+.tarot-state-pick { display:block; }
+.tarot-state-result { display:none; }
+.tarot-state-result.active { display:block; }
+.tarot-state-pick.hidden { display:none; }
+.tarot-instruction {
+  font-family:'Space Mono',monospace; font-size:0.65rem;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--purple-light); margin-bottom:2.5rem;
+}
+.cards-row {
+  display:flex; justify-content:center; gap:0.9rem;
+  flex-wrap:wrap; perspective:1200px;
+}
+.tarot-card {
+  width:70px; height:115px; border:0.5px solid var(--border-purple);
+  background: linear-gradient(150deg, #1c1730 0%, #110d1c 100%);
+  cursor:pointer; position:relative;
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s, border-color 0.25s;
+  border-radius:4px; display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.tarot-card::before {
+  content:''; position:absolute; inset:4px;
+  border:0.5px solid rgba(157,125,232,0.2); border-radius:2px;
+  transition: border-color 0.25s;
+}
+.tarot-card::after { content:'✦'; font-size:1.1rem; color:rgba(157,125,232,0.3); transition:color 0.25s; }
+.tarot-card:hover {
+  transform: translateY(-16px) rotateX(8deg) scale(1.04);
+  box-shadow: 0 24px 50px rgba(0,0,0,0.6), 0 0 25px rgba(157,125,232,0.2);
+  border-color: var(--purple);
+}
+.tarot-card:hover::before { border-color: rgba(157,125,232,0.5); }
+.tarot-card:hover::after { color: var(--purple-light); }
+.tarot-card.selected { animation:cardFlip 0.65s ease-out forwards; pointer-events:none; }
+@keyframes cardFlip {
+  0%  {transform:translateY(-18px) rotateY(0);}
+  50% {transform:translateY(-18px) rotateY(90deg);}
+  100%{transform:translateY(0) rotateY(0);}
+}
+.tarot-result-inner { animation: resultIn 0.7s ease-out both; }
+@keyframes resultIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+.tarot-card-big {
+  width:110px; height:180px; border:1px solid var(--purple);
+  background: linear-gradient(150deg, #221838 0%, #16102a 100%);
+  margin:0 auto 2rem; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:0.6rem;
+  border-radius:6px; position:relative;
+  box-shadow: 0 0 40px rgba(157,125,232,0.2);
+}
+.tarot-card-big::before {
+  content:''; position:absolute; inset:5px;
+  border:0.5px solid rgba(157,125,232,0.35); border-radius:3px;
+}
+.card-icon { font-size:2.4rem; }
+.card-name {
+  font-family:'Space Mono',monospace; font-size:0.58rem;
+  color:var(--purple-light); letter-spacing:0.12em; text-transform:uppercase;
+  text-align:center; padding:0 10px; line-height:1.4;
+}
+.tarot-card-title {
+  font-family:'Playfair Display',serif; font-size:2.1rem; color:var(--text);
+  margin-bottom:0.25rem;
+}
+.tarot-card-energy {
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem; letter-spacing:0.15em; color:var(--purple-light);
+  text-transform:uppercase; margin-bottom:1.75rem;
+}
+.tarot-card-message {
+  font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--text-muted);
+  font-style:italic; max-width:500px; margin:0 auto 2rem; line-height:1.9;
+}
+.tarot-aspects {
+  display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;
+}
+.aspect-pill {
+  border:0.5px solid var(--border-purple); padding:0.35rem 1rem;
+  font-size:0.72rem; color:var(--text-muted); background:var(--purple-pale);
+  font-weight:500; letter-spacing:0.05em;
+}
+.tarot-reset {
+  background:none; border:0.5px solid var(--border-strong);
+  color:var(--text-muted); cursor:pointer; padding:0.65rem 1.75rem;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:0.75rem;
+  letter-spacing:0.1em; text-transform:uppercase; font-weight:500;
+  transition:all 0.25s;
+}
+.tarot-reset:hover { border-color:var(--purple); color:var(--purple-light); }
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width:720px) {
+  nav { padding:1rem 1.25rem; }
+  .nav-links { display:none; }
+  .section-wrap { padding:4rem 1.5rem; }
+  .hero { padding:7rem 1.5rem 4rem; }
+  .about-grid { grid-template-columns:1fr; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  .exp-item { grid-template-columns:70px 1fr; gap:1.25rem; }
+  .volunteer-card { grid-template-columns:1fr; }
+  .lucky-box { padding:2.5rem 1.75rem; }
+  .award-card { padding:2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- ═══════ LUCKY BOX ═══════ -->
+<div id="lucky-overlay" role="dialog" aria-modal="true">
+  <div class="lucky-box">
+    <div class="lucky-sparkles" id="sparkles"></div>
+    <span class="lucky-gem" id="lucky-gem">🌟</span>
+    <p class="lucky-eyebrow">✦ Hộp may mắn hôm nay ✦</p>
+    <p class="lucky-msg" id="lucky-msg">Đang mở hộp...</p>
+    <p class="lucky-sub" id="lucky-sub"></p>
+    <button class="lucky-close" onclick="closeLucky()"><span>Cảm ơn ✦</span></button>
+  </div>
+</div>
+
+<!-- ═══════ NAV ═══════ -->
+<nav>
+  <a href="#" class="nav-logo">N · D</a>
+  <ul class="nav-links">
+    <li><a href="#about">Giới thiệu</a></li>
+    <li><a href="#education">Học vấn</a></li>
+    <li><a href="#research">Nghiên cứu</a></li>
+    <li><a href="#experience">Kinh nghiệm</a></li>
+    <li><a href="#tarot">Tarot</a></li>
+    <li><a href="#contact">Liên hệ</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">☀ Ngày</button>
+    <button class="lang-btn">VI</button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="hero-eyebrow"><span></span>Portfolio · Marketing & R&D</div>
+  <h1><span class="name-first">Nguyễn </span><span class="name-middle">Thùy </span><span class="name-last">Dương</span></h1>
+  <p class="hero-sub">Định hướng nghề nghiệp trong <strong>nghiên cứu thị trường</strong>, phân tích dữ liệu và phát triển sản phẩm.</p>
+  <div class="tags">
+    <span class="tag">Kinh tế quốc tế · CLC FTU</span>
+    <span class="tag">Market Research</span>
+    <span class="tag">Data Analysis</span>
+    <span class="tag">Product Development</span>
+  </div>
+  <div class="scroll-hint">Cuộn để khám phá</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<div class="section-wrap" id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01 — Giới thiệu</span>
+    <h2>Đôi nét về <em>tôi</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-avatar reveal-left delay-1">
+      <div class="about-initials">ND</div>
+    </div>
+    <div class="about-text reveal delay-2">
+      <p>Sinh viên <strong>Kinh tế quốc tế</strong> với niềm đam mê dành cho phát triển sản phẩm, tài chính quốc tế và nghiên cứu định lượng.</p>
+      <p>Có kinh nghiệm trong nghiên cứu học thuật cũng như tư vấn, giao tiếp và chăm sóc khách hàng. Luôn hướng tới việc biến dữ liệu và quan sát thành những <strong>giải pháp có giá trị thực tiễn</strong>.</p>
+      <p>Đang tìm kiếm cơ hội trong các lĩnh vực phân tích, tư vấn hoặc tại các tổ chức quốc tế — nơi tư duy nghiên cứu và sự tỉ mỉ được trân trọng.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════ EDUCATION ═══════ -->
+<div class="section-wrap" id="education">
+  <div class="section-header reveal">
+    <span class="section-num">02 — Học vấn</span>
+    <h2>Năng lực & <em>chứng chỉ</em></h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card reveal-scale delay-1">
+      <div class="num">3.54</div>
+      <div class="label">GPA · Thang điểm 4.0</div>
+    </div>
+    <div class="stat-card reveal-scale delay-2">
+      <div class="num">7.5</div>
+      <div class="label">IELTS Overall Band</div>
+    </div>
+    <div class="stat-card reveal-scale delay-3">
+      <div class="num">HSK 3</div>
+      <div class="label">Chứng chỉ Hán ngữ</div>
+    </div>
+  </div>
+  <div class="edu-footer reveal delay-4">
+    <div class="dot"></div>
+    <p><strong>Đại học Ngoại thương · FTU</strong> — Chương trình Chất lượng cao · Kinh tế quốc tế</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════ RESEARCH ═══════ -->
+<div class="section-wrap" id="research">
+  <div class="section-header reveal">
+    <span class="section-num">03 — Nghiên cứu</span>
+    <h2>Giải thưởng & <em>công trình</em></h2>
+  </div>
+  <div class="award-card reveal delay-1">
+    <div class="award-badge">✦ Giải Nhì</div>
+    <p class="award-context">Cuộc thi Nghiên cứu Khoa học cấp Khoa — FTU · Sinh viên Nghiên cứu Khoa học</p>
+    <p class="award-title">"The Impact of Digitally Delivered Services on Export Performance in Emerging and Developing Economies: The Mediating Role of Digital Adoption"</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════ EXPERIENCE ═══════ -->
+<div class="section-wrap" id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">04 — Kinh nghiệm</span>
+    <h2>Hành trình <em>làm việc</em></h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item reveal delay-1">
+      <div class="exp-duration">6<small>tháng</small></div>
+      <div>
+        <div class="exp-role">Thực tập sinh — Phòng Tư vấn Đầu tư, VPS</div>
+        <div class="exp-desc">Phân tích dữ liệu thị trường theo thời gian thực và tư vấn cho khách hàng. Kết hợp tư duy định lượng với khả năng truyền đạt để hỗ trợ các quyết định đầu tư.</div>
+      </div>
+    </div>
+    <div class="exp-item reveal delay-2">
+      <div class="exp-duration">3<small>năm</small></div>
+      <div>
+        <div class="exp-role">Giáo viên IELTS</div>
+        <div class="exp-desc">Xây dựng lộ trình học và đồng hành cùng học viên đạt mục tiêu điểm số. Rèn luyện khả năng truyền đạt, tổ chức nội dung và làm việc với dữ liệu tiến độ.</div>
+      </div>
+    </div>
+    <div class="exp-item reveal delay-3">
+      <div class="exp-duration">∞</div>
+      <div>
+        <div class="exp-role">Tư vấn & Chăm sóc khách hàng</div>
+        <div class="exp-desc">Lắng nghe nhu cầu, giải đáp và xây dựng mối quan hệ bền vững. Kỹ năng giao tiếp và thấu hiểu khách hàng được trau dồi qua thực tế.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════ VOLUNTEER ═══════ -->
+<div class="section-wrap" id="volunteer">
+  <div class="section-header reveal">
+    <span class="section-num">05 — Cộng đồng</span>
+    <h2>Đóng góp <em>xã hội</em></h2>
+  </div>
+  <div class="volunteer-card reveal delay-1">
+    <div>
+      <p class="volunteer-label">Gây quỹ xây trường · Chương trình VTV</p>
+      <h3>Thiện nguyện tại Phú Thọ</h3>
+      <p>Tham gia hoạt động từ thiện tại Phú Thọ, gây quỹ xây dựng trường học cho các em nhỏ — một chương trình được thực hiện cùng VTV. Một trải nghiệm nhắc nhở rằng những giá trị đẹp nhất luôn bắt đầu từ sự sẻ chia.</p>
+    </div>
+    <div class="volunteer-badge">Sẻ chia & lan toả</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════ TAROT ═══════ -->
+<div class="section-wrap" id="tarot">
+  <div class="section-header reveal">
+    <span class="section-num">✦ Đặc biệt</span>
+    <h2>Tarot của <em>ngày hôm nay</em></h2>
+  </div>
+  <p class="tarot-intro reveal delay-1">Di chuột lên các lá bài và chọn một lá mà bạn cảm thấy kết nối. Vũ trụ sẽ gửi thông điệp dành riêng cho bạn hôm nay.</p>
+  <div class="tarot-arena reveal delay-2">
+    <div class="tarot-state-pick" id="pick-state">
+      <p class="tarot-instruction">✦ Hãy chọn một lá bài ✦</p>
+      <div class="cards-row" id="cards-row"></div>
+    </div>
+    <div class="tarot-state-result" id="result-state">
+      <div class="tarot-result-inner">
+        <div class="tarot-card-big">
+          <div class="card-icon" id="res-icon">🌙</div>
+          <div class="card-name" id="res-name">The Moon</div>
+        </div>
+        <div class="tarot-card-title" id="res-title">Mặt Trăng</div>
+        <div class="tarot-card-energy" id="res-energy">✦ Năng lượng ngày</div>
+        <p class="tarot-card-message" id="res-message"></p>
+        <div class="tarot-aspects" id="res-aspects"></div>
+        <button class="tarot-reset" onclick="resetTarot()">↺ Rút lại & chọn lại</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<div class="section-wrap" id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">06 — Liên hệ</span>
+    <h2>Hãy cùng <em>trò chuyện</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item reveal-left delay-1">
+      <span class="ci-label">Email</span>
+      <a href="mailto:duongnguyent12@gmail.com">duongnguyent12@gmail.com</a>
+    </div>
+    <div class="contact-item reveal-right delay-2">
+      <span class="ci-label">Điện thoại</span>
+      <a href="tel:0896625005">0896 625 005</a>
+    </div>
+  </div>
+  <div class="reveal delay-3">
+    <a href="https://canva.link/vxip8ngay4lywid" target="_blank" class="cv-btn">
+      <span>Xem CV của tôi →</span>
+    </a>
+  </div>
+</div>
+
+<footer>Nguyễn Thùy Dương · Portfolio · 2026</footer>
+
+<script>
+/* ══════════════════════════════════════
+   ANIMATED BACKGROUND
+══════════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W,H,nodes,bars,lines,dataPoints;
+  const isLight = () => document.body.getAttribute('data-theme') === 'light';
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  function makeNodes(n){ return Array.from({length:n},()=>({ x:Math.random()*W,y:Math.random()*H, vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28, r:1+Math.random()*2.5, type:Math.random()<.5?'dot':(Math.random()<.5?'cross':'ring'), alpha:.15+Math.random()*.35 })); }
+  function makeBars(n){ return Array.from({length:n},()=>({ x:Math.random()*W,y:Math.random()*H, vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.08, bars:Array.from({length:4+Math.floor(Math.random()*3)},()=>.15+Math.random()*.85), w:22+Math.random()*18,gap:3, alpha:.07+Math.random()*.1,phase:Math.random()*Math.PI*2 })); }
+  function makeLines(n){ return Array.from({length:n},()=>({ x:Math.random()*W,y:Math.random()*H, vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.1, pts:Array.from({length:6+Math.floor(Math.random()*4)},()=>Math.random()), len:40+Math.random()*50, alpha:.08+Math.random()*.1,phase:Math.random()*Math.PI*2 })); }
+  function makeDP(n){ return Array.from({length:n},()=>({ x:Math.random()*W,y:Math.random()*H, vx:(Math.random()-.5)*.1,vy:(Math.random()-.5)*.1, size:2+Math.random()*4,alpha:.06+Math.random()*.1,pulse:Math.random()*Math.PI*2 })); }
+  function init(){ resize(); nodes=makeNodes(55); bars=makeBars(9); lines=makeLines(12); dataPoints=makeDP(28); }
+  function wrap(o){ if(o.x<-80)o.x=W+80; if(o.x>W+80)o.x=-80; if(o.y<-80)o.y=H+80; if(o.y>H+80)o.y=-80; }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const lm = isLight();
+    const gold   = lm?'154,106,24':'212,168,83';
+    const purple = lm?'107,69,194':'157,125,232';
+    const teal   = lm?'26,158,150':'78,205,196';
+
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ ctx.beginPath(); ctx.strokeStyle=`rgba(${gold},${.06*(1-d/110)})`; ctx.lineWidth=.4; ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke(); }
+      }
+    }
+    nodes.forEach(n=>{ n.x+=n.vx;n.y+=n.vy;wrap(n);
+      ctx.save();ctx.globalAlpha=n.alpha;
+      const c=Math.random()<.6?gold:(Math.random()<.5?purple:teal);
+      ctx.strokeStyle=`rgba(${c},.9)`;ctx.fillStyle=`rgba(${c},.3)`;ctx.lineWidth=.7;
+      if(n.type==='dot'){ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fill();ctx.stroke();}
+      else if(n.type==='cross'){ctx.beginPath();ctx.moveTo(n.x-n.r*1.5,n.y);ctx.lineTo(n.x+n.r*1.5,n.y);ctx.moveTo(n.x,n.y-n.r*1.5);ctx.lineTo(n.x,n.y+n.r*1.5);ctx.stroke();}
+      else{ctx.beginPath();ctx.arc(n.x,n.y,n.r*1.8,0,Math.PI*2);ctx.stroke();}
+      ctx.restore();
+    });
+    bars.forEach(b=>{ b.x+=b.vx;b.y+=b.vy;b.phase+=.004;wrap(b);
+      const bw=(b.w-b.gap*(b.bars.length-1))/b.bars.length;
+      const mH=18+Math.sin(b.phase)*3;
+      ctx.save();ctx.globalAlpha=b.alpha;ctx.fillStyle=`rgba(${gold},.85)`;ctx.strokeStyle=`rgba(${gold},.4)`;ctx.lineWidth=.5;
+      b.bars.forEach((h,i)=>{ const bx=b.x+i*(bw+b.gap); ctx.fillRect(bx,b.y-h*mH,bw,h*mH); });
+      ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+b.w,b.y);ctx.stroke();ctx.restore();
+    });
+    lines.forEach(l=>{ l.x+=l.vx;l.y+=l.vy;l.phase+=.003;wrap(l);
+      const step=l.len/(l.pts.length-1);
+      ctx.save();ctx.globalAlpha=l.alpha;ctx.strokeStyle=`rgba(${purple},.9)`;ctx.lineWidth=1;ctx.beginPath();
+      l.pts.forEach((p,i)=>{ const px=l.x+i*step,py=l.y-(p+Math.sin(l.phase+i*.8)*.08)*16; i===0?ctx.moveTo(px,py):ctx.lineTo(px,py); });
+      ctx.stroke();
+      ctx.fillStyle=`rgba(${purple},.6)`;
+      l.pts.forEach((p,i)=>{ const px=l.x+i*step,py=l.y-(p+Math.sin(l.phase+i*.8)*.08)*16; ctx.beginPath();ctx.arc(px,py,1.5,0,Math.PI*2);ctx.fill(); });
+      ctx.restore();
+    });
+    dataPoints.forEach(d=>{ d.x+=d.vx;d.y+=d.vy;d.pulse+=.04;wrap(d);
+      const s=d.size*(1+Math.sin(d.pulse)*.25);
+      ctx.save();ctx.globalAlpha=d.alpha;ctx.fillStyle=`rgba(${teal},.9)`;ctx.beginPath();ctx.arc(d.x,d.y,s,0,Math.PI*2);ctx.fill();ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  init();draw();
+  window.addEventListener('resize',()=>{ resize();nodes=makeNodes(55);bars=makeBars(9);lines=makeLines(12);dataPoints=makeDP(28); });
+})();
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>revealObserver.observe(el));
+
+/* ══════════════════════════════════════
+   LUCKY BOX
+══════════════════════════════════════ */
+const luckyMessages = [
+  {gem:'🌸',msg:'Hôm nay là ngày để tỏa sáng.',sub:'Bạn đã nỗ lực đủ rồi — hãy để thế giới nhìn thấy điều đó.'},
+  {gem:'✨',msg:'Mọi thứ bạn cần đều đang trên đường đến.',sub:'Kiên nhẫn và tin tưởng vào hành trình của mình.'},
+  {gem:'🌙',msg:'Ngay cả khi mặt trăng không đầy, nó vẫn đẹp.',sub:'Không hoàn hảo cũng là một dạng vẻ đẹp đặc biệt.'},
+  {gem:'🦋',msg:'Bạn đang trong quá trình biến đổi.',sub:'Hãy tin rằng những gì đang diễn ra đều có lý do của nó.'},
+  {gem:'🌿',msg:'Năng lượng tích cực đang bao quanh bạn.',sub:'Hít thở sâu và đón nhận những điều tốt đẹp.'},
+  {gem:'💫',msg:'Ý tưởng của bạn có giá trị hơn bạn nghĩ.',sub:'Đừng ngại chia sẻ góc nhìn của mình với thế giới.'},
+  {gem:'🌟',msg:'Một cơ hội bất ngờ sắp gõ cửa.',sub:'Hãy giữ mắt và trái tim rộng mở.'},
+  {gem:'🍀',msg:'Vận may đang mỉm cười với bạn hôm nay.',sub:'Mọi quyết định nhỏ đều dẫn đến những thay đổi lớn.'},
+  {gem:'🌈',msg:'Sau mưa, trời lại sáng — bạn biết điều đó rồi.',sub:'Những khó khăn qua đi chính là nền tảng của sức mạnh.'},
+  {gem:'🔮',msg:'Trực giác của bạn đang mách bảo đúng đường.',sub:'Hãy lắng nghe giọng nói nhỏ bé bên trong.'},
+];
+function spawnSparkles(){
+  const c=document.getElementById('sparkles');
+  for(let i=0;i<14;i++){
+    const s=document.createElement('div'); s.className='sparkle';
+    const tx0=(Math.random()-.5)*40+'px',ty0=(Math.random()-.5)*40+'px';
+    const tx1=(Math.random()-.5)*220+'px',ty1=(Math.random()-.5)*220-60+'px';
+    s.style.cssText=`left:${38+Math.random()*24}%;top:${38+Math.random()*24}%;--tx0:${tx0};--ty0:${ty0};--tx1:${tx1};--ty1:${ty1};--dur:${.8+Math.random()*.7}s;--delay:${.6+Math.random()*.6}s;`;
+    c.appendChild(s);
+  }
+}
+window.addEventListener('load',()=>{
+  const p=luckyMessages[Math.floor(Math.random()*luckyMessages.length)];
+  document.getElementById('lucky-gem').textContent=p.gem;
+  document.getElementById('lucky-msg').textContent=p.msg;
+  document.getElementById('lucky-sub').textContent=p.sub;
+  spawnSparkles();
+});
+function closeLucky(){
+  const o=document.getElementById('lucky-overlay');
+  o.style.transition='opacity .4s'; o.style.opacity='0';
+  setTimeout(()=>o.remove(),400);
+}
+
+/* ══════════════════════════════════════
+   THEME
+══════════════════════════════════════ */
+let isDark=true;
+function toggleTheme(){
+  isDark=!isDark;
+  document.body.setAttribute('data-theme',isDark?'':'light');
+  document.getElementById('theme-btn').textContent=isDark?'☀ Ngày':'☾ Đêm';
+}
+
+/* ══════════════════════════════════════
+   TAROT
+══════════════════════════════════════ */
+const tarotDeck=[
+  {name:'The Sun',vn:'Mặt Trời',icon:'☀️',energy:'Ánh sáng · Vui tươi · Thành công',message:'Hôm nay vũ trụ trao cho bạn ánh sáng rực rỡ nhất. Mọi nỗ lực của bạn sẽ được nhìn nhận, mọi hạt giống bạn gieo sẽ nảy mầm. Đây là ngày để tự tin bước ra thế giới.',aspects:['Sự nghiệp: Thuận lợi','Tình cảm: Ấm áp','Sức khỏe: Tràn đầy']},
+  {name:'The Moon',vn:'Mặt Trăng',icon:'🌙',energy:'Trực giác · Huyền bí · Chiều sâu',message:'Hôm nay không phải ngày của lý trí, mà là ngày của cảm xúc và trực giác. Hãy tin vào linh cảm của bạn. Điều gì đó đang ẩn nấp dưới bề mặt cần được thấu hiểu.',aspects:['Sự nghiệp: Cẩn thận','Tình cảm: Cần lắng nghe','Sức khỏe: Nghỉ ngơi']},
+  {name:'The Star',vn:'Ngôi Sao',icon:'⭐',energy:'Hy vọng · Chữa lành · Cảm hứng',message:'Sau những bão giông, ánh sao xuất hiện để nhắc rằng luôn có hy vọng. Hôm nay mang đến năng lượng chữa lành. Hãy tin vào tương lai và không bỏ cuộc với những gì bạn đang theo đuổi.',aspects:['Sự nghiệp: Sáng tạo','Tình cảm: Chữa lành','Sức khỏe: Phục hồi']},
+  {name:'The Wheel',vn:'Bánh Xe Số Phận',icon:'🎡',energy:'Thay đổi · Chu kỳ · Vận mệnh',message:'Bánh xe đang quay — đây là thời điểm chuyển tiếp quan trọng. Đón nhận sự thay đổi thay vì kháng cự. Điều tưởng chừng kết thúc có thể là khởi đầu tuyệt vời nhất.',aspects:['Sự nghiệp: Cơ hội mới','Tình cảm: Bước ngoặt','Sức khỏe: Cân bằng']},
+  {name:'The Empress',vn:'Nữ Hoàng',icon:'🌺',energy:'Phong phú · Sáng tạo · Nữ tính',message:'Năng lượng dồi dào và sáng tạo bao quanh bạn hôm nay. Đây là lúc tuyệt vời để bắt đầu dự án mới, nuôi dưỡng các mối quan hệ, và cho phép bản thân thụ hưởng vẻ đẹp của cuộc sống.',aspects:['Sự nghiệp: Phát triển','Tình cảm: Nở rộ','Sức khỏe: Nuôi dưỡng']},
+  {name:'The Hermit',vn:'Ẩn Nhân',icon:'🕯️',energy:'Chiêm nghiệm · Trí tuệ · Nội tâm',message:'Hôm nay vũ trụ mời bạn vào khoảng không gian yên tĩnh. Hãy dành thời gian cho bản thân, suy ngẫm về con đường đang đi. Câu trả lời bạn tìm kiếm nằm trong sự im lặng.',aspects:['Sự nghiệp: Suy nghĩ kỹ','Tình cảm: Không gian cá nhân','Sức khỏe: Thiền định']},
+  {name:'The Tower',vn:'Tòa Tháp',icon:'⚡',energy:'Đột phá · Giải phóng · Tái sinh',message:'Những gì đang lung lay không phải vì nó cần được giữ. Hôm nay mang đến sự giải phóng đột ngột — đôi khi phá vỡ cũ là cách duy nhất để xây dựng điều mới tốt đẹp hơn.',aspects:['Sự nghiệp: Thay đổi bất ngờ','Tình cảm: Trung thực','Sức khỏe: Buông bỏ']},
+  {name:'The World',vn:'Thế Giới',icon:'🌍',energy:'Hoàn thành · Viên mãn · Thành tựu',message:'Bạn đang ở đỉnh cao của một chu kỳ. Mọi nỗ lực hội tụ về đây. Hôm nay là ngày tổng kết, ghi nhận thành tựu, và chuẩn bị bước sang hành trình mới với trái tim đầy ắp.',aspects:['Sự nghiệp: Đỉnh điểm','Tình cảm: Viên mãn','Sức khỏe: Toàn vẹn']},
+];
+function buildCards(){
+  const row=document.getElementById('cards-row'); row.innerHTML='';
+  [...Array(8).keys()].sort(()=>Math.random()-.5).forEach((_,i)=>{
+    const card=document.createElement('div'); card.className='tarot-card';
+    card.setAttribute('role','button'); card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label',`Lá bài ${i+1}`); card.dataset.idx=i;
+    card.addEventListener('click',()=>pickCard(card,i));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter')pickCard(card,i);});
+    row.appendChild(card);
+  });
+}
+function pickCard(el,idx){ el.classList.add('selected'); setTimeout(()=>showResult(tarotDeck[idx%tarotDeck.length]),700); }
+function showResult(c){
+  document.getElementById('pick-state').classList.add('hidden');
+  const rs=document.getElementById('result-state'); rs.classList.add('active');
+  document.getElementById('res-icon').textContent=c.icon;
+  document.getElementById('res-name').textContent=c.vn;
+  document.getElementById('res-title').textContent=c.vn+' — '+c.name;
+  document.getElementById('res-energy').textContent='✦ '+c.energy;
+  document.getElementById('res-message').textContent=c.message;
+  document.getElementById('res-aspects').innerHTML=c.aspects.map(a=>`<span class="aspect-pill">${a}</span>`).join('');
+}
+function resetTarot(){
+  document.getElementById('result-state').classList.remove('active');
+  document.getElementById('pick-state').classList.remove('hidden');
+  buildCards();
+}
+buildCards();
+</script>
+</body>
+</html>
